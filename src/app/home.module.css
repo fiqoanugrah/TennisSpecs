@@ -1,0 +1,123 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--blue);
+  color: white;
+}
+
+.heroArt, .heroArt::after { position: absolute; inset: 0; }
+.hero :focus-visible { outline-color: white; }
+.feature:focus-visible { outline-offset: -4px; }
+.heroArt { z-index: -1; }
+.heroArt img { object-fit: cover; object-position: var(--hero-desktop-position, 63% 48%); }
+.browseLinks { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.4rem; }
+.discoverMore { background: var(--sky); border-top: 1px solid var(--line); padding-block: clamp(2rem, 6vw, 4.5rem); }
+.exploreGrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap: clamp(2rem,6vw,6rem); }
+.exploreGrid h2 { font: 700 clamp(2rem,4vw,3rem)/1.1 var(--heading); margin-bottom: .75rem; }
+.exploreLinks, .articleLinks { list-style: none; padding: 0; }
+.exploreLinks { display: flex; flex-wrap: wrap; gap: .65rem; }
+.exploreLinks a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .45rem .85rem; background: white; border: 1px solid var(--line); border-radius: .55rem; }
+.articleLinks li { border-top: 1px solid var(--line); padding-block: .8rem; }
+.articleLinks a { font-weight: 700; text-underline-offset: .2em; }
+.articleLinks p { color: var(--muted); }
+.heroArt::after {
+  content: '';
+  background: linear-gradient(90deg, #075cc6 0%, #075cc6fa 25%, #075cc6b8 43%, #087de408 72%),
+    linear-gradient(0deg, #075cc655 0%, #087de400 43%);
+}
+
+.heroInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(35rem, 48vw, 49rem);
+  padding-block: clamp(4rem, 7.5vw, 7rem);
+}
+
+.heroCopy { max-width: min(58rem, 65vw); position: relative; z-index: 1; }
+.heroKicker { display: flex; align-items: center; gap: .65rem; margin-bottom: 1.15rem; }
+.heroKicker::before { content: ''; width: 1.5rem; height: 2px; background: var(--lime); }
+.heroCopy h1 { font: 400 clamp(3.2rem, 6.85vw, 7.7rem)/1.01 var(--display); letter-spacing: -.018em; }
+.heroCopy h1 span { color: var(--lime); }
+.heroLead { max-width: 35ch; color: white; margin-top: 1.25rem; font-size: clamp(1rem, 1.45vw, 1.2rem); }
+.heroActions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.6rem; }
+.heroActions :global(.button-outline) { border-color: white; background: var(--blue); color: white; }
+.heroActions :global(.button-outline):hover { background: white; color: var(--blue); }
+
+.heroGear {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 2.1rem;
+  display: grid;
+  grid-template-columns: 5.25rem 1fr;
+  align-items: center;
+  gap: .95rem;
+  min-width: 14.6rem;
+  padding: .53rem .82rem .53rem .53rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: white;
+  color: var(--navy);
+  text-decoration: none;
+}
+.heroGear:hover { background: var(--sky); }
+.hero .heroGear:focus-visible { outline-color: var(--navy); outline-offset: -4px; }
+.heroGearImage { position: relative; aspect-ratio: 1.1; overflow: hidden; border-radius: .7rem; }
+.heroGearImage img { object-fit: cover; }
+.heroGear p { font-size: .75rem; color: var(--blue); }
+.heroGear strong { display: block; font: 700 1.55rem/1.15 var(--heading); }
+.heroGear span { color: var(--muted); font: 400 .8125rem/1.25 var(--mono); }
+
+.discovery { position: relative; background: var(--sky); border-block: 1px solid var(--line); scroll-margin: .5rem; }
+.discoveryInner { display: grid; grid-template-columns: minmax(12rem, 1fr) 2.1fr; align-items: start; gap: 2rem; padding-block: clamp(1.7rem, 3.6vw, 3rem); }
+.discoveryInner h2 { font: 700 clamp(2rem, 4.4vw, 3.15rem)/1 var(--heading); letter-spacing: -.015em; }
+.discoveryInner p { color: var(--muted); margin-top: .45rem; }
+
+.featured { padding-block: clamp(3.5rem, 7.2vw, 7.6rem); }
+.featuredIntro { display: grid; grid-template-columns: 1fr .69fr; align-items: end; gap: 1.5rem; margin-bottom: clamp(1.5rem, 3vw, 3rem); }
+.featuredIntro h2 { font: 400 clamp(3rem, 6vw, 6rem)/1 var(--display); letter-spacing: -.012em; }
+.featuredIntro p { color: var(--muted); max-width: 34ch; }
+.featureGrid { display: grid; grid-template-columns: .88fr 1.24fr; gap: 1rem; }
+.feature {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: white;
+  color: var(--ink);
+  text-decoration: none;
+}
+.featurePhoto { position: relative; height: clamp(13rem, 28vw, 22rem); overflow: hidden; background: var(--sky); }
+.featurePhoto img { object-fit: cover; transition: transform 220ms ease; }
+.playerFeature img { object-position: center 34%; }
+.racketFeature img { object-position: center 44%; }
+.feature:hover img { transform: scale(1.035); }
+.feature:hover { background: var(--sky); }
+.featureCopy { padding: clamp(1.25rem, 2.8vw, 2.2rem); }
+.featureCopy p { color: var(--blue); }
+.featureCopy h3 { margin-top: .3rem; font: 700 clamp(2.3rem, 4.6vw, 4.7rem)/1 var(--heading); }
+.featureCopy span { display: inline-block; margin-top: .65rem; color: var(--blue); font-size: .875rem; font-weight: 600; text-decoration: underline; text-underline-offset: .28em; }
+
+@media (max-width: 53rem) {
+  .heroArt::after { background: linear-gradient(90deg, #075cc6 0%, #075cc6f5 39%, #075cc66e 62%, #075cc600 85%); }
+  .heroCopy { max-width: 75vw; }
+  .heroGear { bottom: 1.1rem; }
+}
+
+@media (max-width: 42.5rem) {
+  .heroArt { bottom: auto; height: clamp(16rem, 80vw, 26rem); }
+  .heroArt img { object-position: var(--hero-mobile-position, 74% 44%); }
+  .heroArt::after { background: linear-gradient(0deg, #075cc6 0%, #075cc6a6 14%, #087de40d 48%); }
+  .heroInner { min-height: 0; display: block; padding-block: clamp(16rem, 79vw, 25rem) 1.4rem; }
+  .heroCopy { max-width: 100%; }
+  .heroCopy h1 { font-size: clamp(2.82rem, 9.8vw, 4.4rem); }
+  .heroKicker { margin-bottom: .75rem; font-size: .75rem; }
+  .heroLead { margin-top: .95rem; }
+  .heroActions { margin-top: 1.25rem; }
+  .heroGear { position: static; width: min(100%, 20rem); margin-top: 1.35rem; }
+  .discoveryInner, .featuredIntro, .featureGrid { grid-template-columns: minmax(0, 1fr); }
+  .discoveryInner { gap: 1rem; }
+  .featuredIntro { gap: .8rem; }
+}

@@ -1,0 +1,153 @@
+.workspace {
+  max-width: 92rem;
+  padding-block: clamp(1.25rem, 3vw, 2.1rem) clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.adminBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  align-content: center;
+  min-height: 2.75rem;
+  font: 700 1.65rem/1.1 var(--heading);
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.nav, .session, .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem .7rem;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: .55rem;
+  color: var(--navy);
+  font-size: .9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.nav a:hover { background: var(--sky); }
+.page { display: grid; gap: clamp(1rem, 3vw, 1.7rem); padding-top: clamp(1.5rem, 4vw, 3rem); }
+.head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.intro h1, .loginPage h1 { font: 700 clamp(2.65rem, 6vw, 4.65rem)/.96 var(--heading); color: var(--navy); }
+.intro > p:last-child { color: var(--muted); max-width: 62ch; margin-top: .65rem; }
+
+.kicker {
+  margin-bottom: .4rem;
+  color: var(--blue);
+  font: 400 .85rem/1.35 var(--mono);
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+
+.panel {
+  min-width: 0;
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  border: 1px solid var(--line);
+  background: white;
+}
+
+.panel h2, .card h2, .fieldset legend { color: var(--navy); font: 700 clamp(1.55rem, 3vw, 1.95rem)/1.04 var(--heading); }
+.formStack, .preview { display: grid; align-content: start; gap: 1.35rem; }
+.fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.fieldset legend { margin: 0 0 .75rem; padding: 0; }
+.fieldset .hint { margin-top: .65rem; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.field { display: grid; align-content: start; gap: .38rem; min-width: 0; color: var(--navy); font-size: .9rem; font-weight: 700; }
+.full { grid-column: 1 / -1; }
+
+.field :is(input, textarea, select) {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid #90acc8;
+  border-radius: .3rem;
+  padding: .55rem .7rem;
+  background-color: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.4 var(--body);
+}
+
+.field textarea { resize: vertical; }
+.field select {
+  appearance: none;
+  padding-right: 2rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--navy) 50%), linear-gradient(135deg, var(--navy) 50%, transparent 50%);
+  background-position: calc(100% - 1rem) center, calc(100% - .75rem) center;
+  background-size: .25rem .25rem;
+  background-repeat: no-repeat;
+}
+
+.hint { color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.actions { justify-content: flex-start; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .52rem .9rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--navy);
+  font: 700 .9rem/1.3 var(--body);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary { background: var(--lime); }
+.primary:hover { background: #e5ff86; }
+.secondary { border-color: var(--line); background: white; }
+.secondary:hover { background: var(--sky); }
+.button:disabled { opacity: 0.55; cursor: not-allowed; }
+.notice, .error { padding: .75rem 1rem; border-inline-start: .24rem solid; line-height: 1.45; }
+.notice { background: #ecf8e3; color: #20512c; border-color: #2a773c; }
+.error { background: #fff0ef; color: #782318; border-color: #a63124; }
+
+.editorGrid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(.85rem, 2vw, 1.4rem); align-items: start; }
+.previewHero { display: grid; align-items: end; isolation: isolate; min-height: 16rem; position: relative; overflow: hidden; background: var(--blue); color: white; }
+.previewPhoto { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; z-index: -2; }
+.previewHero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, rgba(12, 37, 71, .93), rgba(12, 37, 71, .66) 58%, rgba(12, 37, 71, .15)); }
+.previewCopy { display: grid; gap: .48rem; padding: clamp(.85rem, 3vw, 1.3rem); overflow-wrap: anywhere; }
+.previewKicker { font: 400 .75rem/1.4 var(--mono); text-transform: uppercase; }
+.previewHeadline { font: 400 clamp(1.65rem, 4vw, 2.8rem)/1.02 var(--display); text-transform: uppercase; }
+.previewHeadline span { color: var(--lime); }
+.previewDetails { display: grid; gap: .65rem; color: var(--navy); }
+.previewDetails dt { font-size: .82rem; color: var(--muted); }
+.previewDetails dd { font-weight: 650; }
+.publishForm { padding-top: 1rem; border-top: 1px solid var(--line); display: grid; justify-items: start; gap: .7rem; color: var(--muted); }
+
+.cardGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: .85rem; }
+.card { display: grid; align-content: start; gap: .55rem; min-width: 0; border: 1px solid var(--line); padding: 1.1rem; color: var(--navy); text-decoration: none; background: white; overflow-wrap: anywhere; }
+a.card:hover { border-color: var(--blue); background: var(--sky); }
+.card p { color: var(--muted); }
+.cardCta { color: var(--blue); font-size: .9rem; font-weight: 700; margin-top: .15rem; }
+.image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.loginPage { width: min(33rem, calc(100% - 2 * var(--gutter))); margin: clamp(1.5rem, 5vw, 4rem) auto; }
+.loginPage .panel { display: grid; gap: .85rem; }
+.loginPage .formStack { gap: .85rem; margin-top: .2rem; }
+
+@media (max-width: 60rem) {
+  .editorGrid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 42.5rem) {
+  .nav { order: 3; width: 100%; }
+  .nav a:first-child { padding-left: 0; }
+  .fields { grid-template-columns: 1fr; }
+}
+.cropPreview { max-width: 14rem; margin: 0; }
+.cropPreview figcaption { font-size: .875rem; font-weight: 650; margin-bottom: .35rem; }
+.cropPreview img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .65rem; }

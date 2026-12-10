@@ -1,0 +1,16 @@
+.page { padding-block: clamp(2.5rem, 6vw, 5.5rem); }
+.page > :not(h1, .results, form) { max-width: 68ch; }
+.page h1 { font: 700 clamp(2.8rem, 6vw, 5rem)/1 var(--heading); margin-block: .45rem 1rem; }
+.lead { font-size: 1.15rem; color: var(--muted); }
+.page section { margin-block: 2rem; }
+.page h2 { font: 700 clamp(1.8rem, 4vw, 2.5rem)/1.15 var(--heading); margin-bottom: .55rem; }
+.definitions div { padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.definitions dt { font-weight: 700; }
+.definitions dd { color: var(--muted); }
+.searchForm { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: 1.5rem; }
+.searchForm input { min-width: min(16rem, 100%); flex: 1 1 25rem; max-width: 35rem; padding: .6rem .9rem; border: 1px solid var(--muted); border-radius: .6rem; background: white; }
+.results { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap: 1.4rem; }
+.results section { margin: 0; border-top: 2px solid var(--blue); padding-top: .8rem; }
+.results ul { list-style: none; padding: 0; }
+.results a { display: block; border-bottom: 1px solid var(--line); min-height: 2.75rem; padding: .6rem 0; text-underline-offset: .2em; font-weight: 700; }
+.results small { display: block; font-weight: 400; color: var(--muted); }

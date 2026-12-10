@@ -1,0 +1,76 @@
+.labHeader {
+  background: var(--navy);
+  color: white;
+  padding-block: clamp(2.75rem, 7vw, 6rem);
+}
+
+.labHeader :global(.eyebrow) { color: var(--lime); }
+.labHeader h1 {
+  max-width: 14ch;
+  margin-block: .8rem;
+  font: 400 clamp(2.55rem, 6.8vw, 6.75rem)/1.04 var(--display);
+  text-transform: uppercase;
+}
+.labHeader p:last-child { max-width: 34rem; color: var(--sky); }
+.labBody { padding-block: clamp(1.7rem, 4vw, 3.8rem); }
+.privacy { color: var(--navy); margin-block-end: 1rem; font-weight: 650; }
+.labGrid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); }
+.form, .recording { padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--line); background: white; min-width: 0; }
+.formGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.form label { display: grid; align-content: start; gap: .45rem; font-weight: 650; font-size: .9rem; min-width: 0; }
+.form select, .fileField input {
+  width: 100%;
+  color: var(--ink);
+  min-height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--paper);
+  padding: .48rem .6rem;
+  font: inherit;
+}
+.fileField { margin: 1.2rem 0 .45rem; }
+.fileField input::file-selector-button { min-height: 2rem; color: var(--navy); background: var(--sky); border: 0; font: inherit; margin-right: .55rem; padding-inline: .6rem; }
+.muted { color: var(--muted); font-size: .875rem; }
+.selectedFile { overflow-wrap: anywhere; margin-block: .65rem; font-weight: 600; }
+.actions, .phaseControls { display: flex; flex-wrap: wrap; gap: .65rem; margin-block-start: 1rem; }
+.actions button, .phaseControls button { cursor: pointer; }
+.actions button:disabled { cursor: default; opacity: .62; }
+.recording { align-self: start; background: var(--sky); }
+.recording h2, .results h2, .profileHeading h2 { font: 700 clamp(1.9rem, 4vw, 3rem)/1 var(--heading); }
+.recording ol { padding-inline-start: 1.25rem; }
+.recording li + li { margin-block-start: .45rem; }
+.referenceStatus { border-top: 1px solid var(--line); padding-top: .9rem; color: var(--muted); }
+.progress, .error { margin-top: 1rem; }
+.progress progress { width: 100%; accent-color: var(--blue); }
+.error { color: #8c242b; font-weight: 600; }
+.results { border-top: 1px solid var(--line); padding-top: 1.4rem; margin-top: 2.25rem; }
+.results h2 { margin-block-end: .7rem; }
+.comparisonGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block-start: 1rem; }
+.comparisonGrid figure { min-width: 0; }
+.comparisonGrid figcaption { color: var(--navy); font-weight: 700; padding-block-end: .35rem; }
+.comparisonGrid video, .ownVideo, .clipMedia video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--navy); object-fit: contain; }
+.ownVideo { margin-block: .7rem; max-height: 20rem; }
+.phaseControls button[aria-pressed="true"] { background: var(--navy); color: white; }
+.explanations { padding-inline-start: 1.25rem; margin-block-start: 1.25rem; }
+.returnLink { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--blue); font-weight: 650; margin-block-start: 1rem; }
+
+.profile { border-top: 1px solid var(--line); padding-block: clamp(1.8rem, 4vw, 3.4rem); }
+.profileHeading { display: flex; justify-content: space-between; align-items: start; gap: .8rem 1.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.profileHeading p { color: var(--muted); margin-top: .4rem; }
+.clipGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.15rem; list-style: none; padding: 0; }
+.clipGrid > li { min-width: 0; border: 1px solid var(--line); background: white; }
+.clipDescription { padding: .95rem 1rem 1.1rem; }
+.clipDescription h3 { font: 700 1.55rem/1.05 var(--heading); margin-block: .35rem; }
+.clipDescription a { color: var(--blue); }
+.clipMedia { position: relative; background: var(--sky); }
+.clipActions { display: flex; flex-wrap: wrap; gap: .5rem; padding: .75rem 1rem 0; }
+.clipActions button { cursor: pointer; }
+
+@media (max-width: 48rem) {
+  .labGrid { grid-template-columns: 1fr; }
+  .recording { grid-row: 1; }
+}
+@media (max-width: 28rem) {
+  .comparisonGrid { gap: .55rem; }
+  .formGrid { grid-template-columns: 1fr; }
+}

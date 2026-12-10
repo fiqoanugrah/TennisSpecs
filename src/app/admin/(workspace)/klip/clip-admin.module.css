@@ -1,0 +1,68 @@
+.clipList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(25rem, 100%), 1fr));
+  gap: 1rem;
+}
+
+.clip {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 1rem;
+}
+
+.clip:target {
+  outline: 2px solid var(--blue);
+}
+
+.clipHeader, .videoStack, .analysis, .detail {
+  display: grid;
+  gap: .45rem;
+}
+
+.clipHeader > p, .detail dt {
+  color: var(--muted);
+}
+
+.detail dt {
+  font-size: .83rem;
+}
+
+.detail dd {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.videoStack summary {
+  width: fit-content;
+  padding-block: .45rem;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.videoStack details > video {
+  margin-top: .4rem;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  max-height: 24rem;
+  aspect-ratio: 16 / 9;
+  background: var(--navy);
+  object-fit: contain;
+}
+
+.analysis {
+  justify-items: start;
+}
+
+.analysis progress {
+  width: min(100%, 24rem);
+  accent-color: var(--blue);
+}
+
+.createForm {
+  max-width: 56rem;
+}

@@ -1,0 +1,116 @@
+.picker {
+  display: grid;
+  min-width: 0;
+  gap: .85rem;
+  margin: 0;
+  padding: .8rem .9rem .95rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--paper);
+}
+
+.picker legend {
+  padding: 0 .3rem;
+  font-weight: 700;
+}
+
+.selection {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.selection .field {
+  flex: 1 1 13rem;
+}
+
+.thumbnail {
+  width: 6rem;
+  height: 4.5rem;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--sky);
+}
+
+.field {
+  display: grid;
+  min-width: 0;
+  gap: .25rem;
+  font-weight: 650;
+}
+
+.field small {
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 400;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: .5rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.field select {
+  appearance: none;
+  padding-right: 2rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--navy) 50%), linear-gradient(135deg, var(--navy) 50%, transparent 50%);
+  background-position: calc(100% - 1.02rem) 54%, calc(100% - .75rem) 54%;
+  background-size: .28rem .28rem;
+  background-repeat: no-repeat;
+}
+
+.field input[type='file'] {
+  padding: .35rem .5rem;
+}
+
+.field input::file-selector-button {
+  margin-inline-end: .45rem;
+  padding: .35rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+  background: var(--sky);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.uploadDisclosure {
+  border-top: 1px solid var(--line);
+}
+
+.uploadDisclosure summary {
+  min-height: 2.75rem;
+  padding: .5rem .15rem;
+  color: var(--blue);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.uploadDisclosure .hint {
+  margin-block-end: .65rem;
+}
+
+.uploadFields {
+  display: grid;
+  gap: .75rem;
+}
+
+.uploadFields .hint {
+  margin: -.45rem 0 0;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: .875rem;
+}

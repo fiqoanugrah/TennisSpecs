@@ -1,0 +1,55 @@
+.upload {
+  display: grid;
+  max-width: 40rem;
+  gap: .85rem;
+}
+
+.upload h2,
+.library h2 {
+  color: var(--navy);
+  font: 700 1.75rem/1.1 var(--heading);
+}
+
+.library {
+  display: grid;
+  gap: .85rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: .9rem;
+  padding: 0;
+  list-style: none;
+}
+
+.photo {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: white;
+}
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--sky);
+}
+
+.photo div {
+  display: grid;
+  gap: .2rem;
+  padding: .65rem .8rem .75rem;
+  overflow-wrap: anywhere;
+}
+
+.photo p {
+  font-weight: 650;
+}
+
+.photo small {
+  color: var(--muted);
+  font-size: .875rem;
+}

@@ -1,0 +1,146 @@
+.editorGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.backLink,
+.publicLink {
+  color: var(--blue);
+  font-weight: 700;
+  text-underline-offset: .2em;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: .5rem;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.list li { border-bottom: 1px solid var(--line); }
+
+.entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem 1rem;
+  padding: .8rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.entry:hover { background: var(--sky); }
+
+.thumbnail {
+  display: block;
+  width: 3.7rem;
+  height: 3.7rem;
+  object-fit: cover;
+  border-radius: .65rem;
+}
+
+.listText {
+  flex: 1 0 7rem;
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.listText > span { color: var(--muted); font-size: .9rem; }
+.editLabel { color: var(--blue); font-weight: 700; }
+
+.badge {
+  padding: .15rem .65rem;
+  border-radius: 1rem;
+  color: var(--navy);
+  background: var(--lime);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.side {
+  display: grid;
+  gap: .6rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.previewImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: .6rem;
+}
+
+.publish {
+  display: grid;
+  justify-items: start;
+  gap: .75rem;
+  margin-top: .5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.publicLink {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.tags { margin: 0; padding-left: 1.2rem; }
+
+@media (max-width: 52rem) { .editorGrid { grid-template-columns: 1fr; } }
+.newForm { max-width: 51rem; }
+
+.checkField {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-block-size: 2.5rem;
+  width: fit-content;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.checkField input { inline-size: 1.15rem; block-size: 1.15rem; accent-color: var(--blue); }
+
+.technical {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  display: grid;
+  gap: .75rem;
+}
+
+.technical legend { padding-inline: .35rem; color: var(--navy); font-weight: 700; }
+.claims { display: grid; gap: .5rem; }
+.claimCard { min-inline-size: 0; background: #fff; border: 1px solid var(--line); }
+.claimCard summary {
+  min-block-size: 2.75rem;
+  padding: .65rem .8rem;
+  cursor: pointer;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.claimCard summary span { margin-inline-start: .55rem; color: var(--muted); font-size: .875rem; }
+.claimCard[open] summary { border-bottom: 1px solid var(--line); }
+.claimCard > div { padding: .9rem; }
+
+.previewHeading { margin: .8rem 0 .35rem; font-family: var(--heading); font-size: 1.2rem; }
+.previewSpecs div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem; padding-block: .4rem; border-bottom: 1px solid var(--line); font-size: .875rem; overflow-wrap: anywhere; }
+.previewSpecs dt { font-weight: 600; }
+.previewSpecs dd { color: var(--muted); }
+

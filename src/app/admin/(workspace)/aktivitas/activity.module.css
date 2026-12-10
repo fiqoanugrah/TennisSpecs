@@ -1,0 +1,4 @@
+.log { list-style: none; padding: 0; max-width: 60rem; border-top: 1px solid var(--line); }
+.log li { display: grid; gap: .3rem 1.2rem; grid-template-columns: minmax(9rem, 1fr) 3fr; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.log time, .log p { font-size: .875rem; color: var(--muted); }
+@media (max-width: 32rem) { .log li { grid-template-columns: 1fr; } }

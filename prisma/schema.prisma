@@ -1,0 +1,358 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ClaimStatus {
+  VERIFIED
+  REPORTED
+  ESTIMATED
+  UNKNOWN
+}
+
+model MediaAsset {
+  id               String             @id @default(cuid())
+  path             String
+  alt              String
+  credit           String?
+  width            Int?
+  height           Int?
+  playerPortraits  Player[]
+  racketImages     Racket[]
+  homepageHeroes   HomepageRevision[]
+  playerDrafts     PlayerContentDraft[]
+  racketDrafts     RacketContentDraft[]
+  articleCovers    Article[]
+  articleDraftCovers ArticleDraft[]
+  equipmentImages  EquipmentItem[]
+  equipmentDraftImages EquipmentItemDraft[]
+
+  @@index([path])
+}
+
+model Player {
+  id           String           @id @default(cuid())
+  slug         String           @unique
+  name         String
+  country      String
+  tour         String
+  hand         String
+  description  String
+  portraitId   String
+  portrait     MediaAsset       @relation(fields: [portraitId], references: [id], onDelete: Restrict)
+  publishedAt  DateTime?
+  isDemo       Boolean          @default(false)
+  setups       PlayerSetup[]
+  features     FeaturedPlayer[]
+  contentDraft PlayerContentDraft?
+  strokeClips  StrokeClip[]
+
+  @@index([publishedAt])
+}
+
+enum StrokeAngle {
+  SIDE
+  REAR
+}
+
+enum StrokeHand {
+  RIGHT
+  LEFT
+}
+
+model StrokeClip {
+  id          String      @id @default(cuid())
+  playerId    String
+  player      Player      @relation(fields: [playerId], references: [id], onDelete: Restrict)
+  title       String
+  angle       StrokeAngle
+  hand        StrokeHand
+  sourceUrl   String?
+  credit      String
+  rightsNote  String
+  observedAt  DateTime?
+  videoKey    String      @unique
+  previewKey  String?     @unique
+  signature   Json
+  publishedAt DateTime?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([playerId, publishedAt])
+  @@index([publishedAt])
+}
+
+model Racket {
+  id           String           @id @default(cuid())
+  slug         String           @unique
+  name         String
+  brand        String
+  description  String
+  imageId      String
+  image        MediaAsset       @relation(fields: [imageId], references: [id], onDelete: Restrict)
+  character    String[]
+  publishedAt  DateTime?
+  isDemo       Boolean          @default(false)
+  specs        RacketSpec[]
+  setups       PlayerSetup[]
+  features     FeaturedRacket[]
+  contentDraft RacketContentDraft?
+
+  @@index([publishedAt])
+}
+
+model RacketSpec {
+  id           String   @id @default(cuid())
+  racketId     String
+  racket       Racket   @relation(fields: [racketId], references: [id], onDelete: Cascade)
+  key          String
+  label        String
+  value        String
+  numericValue Decimal? @db.Decimal(10, 3)
+  unit         String?
+  position     Int
+
+  @@unique([racketId, key])
+  @@unique([racketId, position])
+}
+
+model PlayerSetup {
+  id           String       @id @default(cuid())
+  playerId     String
+  player       Player       @relation(fields: [playerId], references: [id], onDelete: Restrict)
+  racketId     String
+  racket       Racket       @relation(fields: [racketId], references: [id], onDelete: Restrict)
+  version      Int
+  publishedAt  DateTime?
+  observedAt   DateTime?
+  claims       SetupClaim[]
+
+  @@unique([playerId, version])
+  @@index([playerId, publishedAt])
+  @@index([racketId, publishedAt])
+}
+
+model SetupClaim {
+  id        String          @id @default(cuid())
+  setupId   String
+  setup     PlayerSetup     @relation(fields: [setupId], references: [id], onDelete: Cascade)
+  key       String
+  label     String
+  value     String?
+  status    ClaimStatus
+  note      String
+  position  Int
+  isPrimary Boolean         @default(true)
+  evidence  ClaimEvidence[]
+
+  @@index([setupId, key])
+  @@index([setupId, position])
+}
+
+model Source {
+  id       String          @id @default(cuid())
+  label    String
+  url      String?
+  isDemo   Boolean         @default(false)
+  claims   ClaimEvidence[]
+}
+
+model ClaimEvidence {
+  claimId     String
+  claim       SetupClaim @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  sourceId    String
+  source      Source     @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+  observedAt  DateTime?
+
+  @@id([claimId, sourceId])
+  @@index([sourceId])
+}
+
+model HomepageRevision {
+  id                String           @id @default(cuid())
+  headlinePrimary   String
+  headlineSecondary String
+  eyebrow           String
+  description       String
+  heroId            String
+  hero              MediaAsset       @relation(fields: [heroId], references: [id], onDelete: Restrict)
+  heroDesktopX      Int              @default(63)
+  heroDesktopY      Int              @default(48)
+  heroMobileX       Int              @default(74)
+  heroMobileY       Int              @default(44)
+  publishedAt       DateTime?
+  featuredPlayers   FeaturedPlayer[]
+  featuredRackets   FeaturedRacket[]
+
+  @@index([publishedAt])
+}
+
+model FeaturedPlayer {
+  homepageId String
+  homepage   HomepageRevision @relation(fields: [homepageId], references: [id], onDelete: Cascade)
+  playerId   String
+  player     Player           @relation(fields: [playerId], references: [id], onDelete: Restrict)
+  position   Int
+
+  @@id([homepageId, playerId])
+  @@unique([homepageId, position])
+  @@index([playerId])
+}
+
+model FeaturedRacket {
+  homepageId String
+  homepage   HomepageRevision @relation(fields: [homepageId], references: [id], onDelete: Cascade)
+  racketId   String
+  racket     Racket           @relation(fields: [racketId], references: [id], onDelete: Restrict)
+  position   Int
+
+  @@id([homepageId, racketId])
+  @@unique([homepageId, position])
+  @@index([racketId])
+}
+
+model PlayerContentDraft {
+  playerId    String     @id
+  player      Player     @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  name        String
+  country     String
+  tour        String
+  hand        String
+  description String
+  portraitId  String
+  portrait    MediaAsset @relation(fields: [portraitId], references: [id], onDelete: Restrict)
+  setupDraft  Json?
+  updatedAt   DateTime   @updatedAt
+}
+
+model RacketContentDraft {
+  racketId    String     @id
+  racket      Racket     @relation(fields: [racketId], references: [id], onDelete: Cascade)
+  name        String
+  brand       String
+  description String
+  imageId     String
+  image       MediaAsset @relation(fields: [imageId], references: [id], onDelete: Restrict)
+  character   String[]
+  specDraft   Json?
+  updatedAt   DateTime   @updatedAt
+}
+
+model AdminSession {
+  tokenHash String   @id
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
+model PublicationEvent {
+  id          BigInt   @id @default(autoincrement())
+  entity      String
+  recordKey   String
+  label       String
+  action      String
+  occurredAt  DateTime @default(now())
+
+  @@index([occurredAt])
+}
+
+enum EquipmentCategory {
+  STRING
+  SHOE
+  GRIP
+  ACCESSORY
+}
+
+model Brand {
+  id          String          @id @default(cuid())
+  slug        String          @unique
+  name        String          @unique
+  description String
+  isDemo      Boolean         @default(false)
+  publishedAt DateTime?
+  draft       BrandDraft?
+  items       EquipmentItem[]
+  itemDrafts  EquipmentItemDraft[]
+
+  @@index([publishedAt])
+}
+
+model BrandDraft {
+  brandId     String   @id
+  brand       Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  name        String
+  description String
+  isDemo      Boolean
+  updatedAt   DateTime @updatedAt
+}
+
+model EquipmentItem {
+  id             String            @id @default(cuid())
+  slug           String            @unique
+  category       EquipmentCategory
+  name           String
+  description    String
+  specifications String[]
+  brandId        String?
+  brand          Brand?            @relation(fields: [brandId], references: [id], onDelete: Restrict)
+  imageId        String?
+  image          MediaAsset?       @relation(fields: [imageId], references: [id], onDelete: Restrict)
+  isDemo         Boolean           @default(false)
+  publishedAt    DateTime?
+  draft          EquipmentItemDraft?
+
+  @@index([category, publishedAt])
+  @@index([brandId])
+}
+
+model EquipmentItemDraft {
+  itemId         String        @id
+  item           EquipmentItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  name           String
+  description    String
+  specifications String[]
+  brandId        String?
+  brand          Brand?        @relation(fields: [brandId], references: [id], onDelete: Restrict)
+  imageId        String?
+  image          MediaAsset?   @relation(fields: [imageId], references: [id], onDelete: Restrict)
+  isDemo         Boolean
+  updatedAt      DateTime      @updatedAt
+}
+
+model Article {
+  id                   String      @id @default(cuid())
+  slug                 String      @unique
+  title                String
+  summary              String
+  body                 String
+  coverId              String?
+  cover                MediaAsset? @relation(fields: [coverId], references: [id], onDelete: Restrict)
+  relatedPlayerSlug    String?
+  relatedRacketSlug    String?
+  relatedEquipmentSlug String?
+  isDemo               Boolean     @default(false)
+  publishedAt          DateTime?
+  updatedAt            DateTime    @default(now()) @updatedAt
+  draft                ArticleDraft?
+
+  @@index([publishedAt])
+}
+
+model ArticleDraft {
+  articleId            String      @id
+  article              Article     @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  title                String
+  summary              String
+  body                 String
+  coverId              String?
+  cover                MediaAsset? @relation(fields: [coverId], references: [id], onDelete: Restrict)
+  relatedPlayerSlug    String?
+  relatedRacketSlug    String?
+  relatedEquipmentSlug String?
+  isDemo               Boolean
+  updatedAt            DateTime    @updatedAt
+}
