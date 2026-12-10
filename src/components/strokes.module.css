@@ -1,29 +1,41 @@
-.labHeader {
-  background: var(--navy);
-  color: white;
-  padding-block: clamp(2.75rem, 7vw, 6rem);
+.lab, .profile {
+  --ink: #162019;
+  --navy: #1d3930;
+  --blue: #285849;
+  --lime: #dce9dc;
+  --line: #d2dbd0;
+  --muted: #495c51;
+  --paper: #f8f7f2;
+  --sky: #edf2e9;
+  color: var(--ink);
 }
 
-.labHeader :global(.eyebrow) { color: var(--lime); }
+.labHeader {
+  background: #dce9dc;
+  color: var(--ink);
+  padding-block: clamp(1.8rem, 4.5vw, 4.6rem);
+}
+
+.labHeader :global(.eyebrow) { color: var(--navy); }
 .labHeader h1 {
   max-width: 14ch;
   margin-block: .8rem;
-  font: 400 clamp(2.55rem, 6.8vw, 6.75rem)/1.04 var(--display);
-  text-transform: uppercase;
+  font: 550 clamp(2.55rem, 6.3vw, 5.7rem)/1 var(--body);
+  letter-spacing: -.07em;
 }
-.labHeader p:last-child { max-width: 34rem; color: var(--sky); }
+.labHeader p:last-child { max-width: 34rem; color: var(--muted); }
 .labBody { padding-block: clamp(1.7rem, 4vw, 3.8rem); }
 .privacy { color: var(--navy); margin-block-end: 1rem; font-weight: 650; }
 .labGrid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); }
-.form, .recording { padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--line); background: white; min-width: 0; }
+.form, .recording { padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 1.25rem; background: white; min-width: 0; }
 .formGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
 .form label { display: grid; align-content: start; gap: .45rem; font-weight: 650; font-size: .9rem; min-width: 0; }
 .form select, .fileField input {
   width: 100%;
   color: var(--ink);
   min-height: 2.75rem;
-  border: 1px solid var(--line);
-  border-radius: 0;
+  border: 1px solid #819286;
+  border-radius: .65rem;
   background: var(--paper);
   padding: .48rem .6rem;
   font: inherit;
@@ -36,7 +48,7 @@
 .actions button, .phaseControls button { cursor: pointer; }
 .actions button:disabled { cursor: default; opacity: .62; }
 .recording { align-self: start; background: var(--sky); }
-.recording h2, .results h2, .profileHeading h2 { font: 700 clamp(1.9rem, 4vw, 3rem)/1 var(--heading); }
+.recording h2, .results h2, .profileHeading h2 { font: 600 clamp(1.65rem, 3.7vw, 2.8rem)/1.06 var(--body); letter-spacing: -.055em; }
 .recording ol { padding-inline-start: 1.25rem; }
 .recording li + li { margin-block-start: .45rem; }
 .referenceStatus { border-top: 1px solid var(--line); padding-top: .9rem; color: var(--muted); }
@@ -58,7 +70,7 @@
 .profileHeading { display: flex; justify-content: space-between; align-items: start; gap: .8rem 1.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .profileHeading p { color: var(--muted); margin-top: .4rem; }
 .clipGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.15rem; list-style: none; padding: 0; }
-.clipGrid > li { min-width: 0; border: 1px solid var(--line); background: white; }
+.clipGrid > li { min-width: 0; border: 1px solid var(--line); border-radius: 1.25rem; overflow: clip; background: white; }
 .clipDescription { padding: .95rem 1rem 1.1rem; }
 .clipDescription h3 { font: 700 1.55rem/1.05 var(--heading); margin-block: .35rem; }
 .clipDescription a { color: var(--blue); }

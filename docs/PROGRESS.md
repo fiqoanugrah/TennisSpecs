@@ -6,6 +6,23 @@
 
 Kode, migrasi, aset aplikasi, dan checklist dikelola di branch `main` repo TennisSpecs. Konfigurasi rahasia, database lokal, unggahan, dan gambar referensi desain tersimpan lokal. [Repositori TennisSpecs](https://github.com/fiqoanugrah/TennisSpecs)
 
+Panduan staging VPS Jakarta mencakup database kosong atau restore dari laptop, penyimpanan media yang persisten, deploy Next.js dengan systemd, dan preview HTTPS berpassword. [Panduan deploy Lightsail](DEPLOY_LIGHTSAIL.md)
+
+## Penyegaran UI editorial
+
+- Beranda memakai hero ilustratif baru dan kartu editorial mengikuti arah visual Velocity Club. Navigasi, footer, katalog, detail pemain dan raket, artikel, serta galeri pukulan memakai palet putih hangat, sage, dan evergreen. [Arah desain dan prompt aset](DESIGN.md)
+- Admin Beranda menampilkan foto bawaan baru di pratinjau. Foto unggahan, teks, pilihan unggulan, dan pengaturan fokus tetap dipakai. Uji dengan database terpisah membuktikan bahwa foto unggahan dan fokus ponsel tampil setelah draft diterbitkan.
+- Build, typecheck, 15 tes unit, empat tes integrasi, dan pemeriksaan HTTP pada 11 rute lulus. Tampilan beranda diperiksa pada 320, 390, 1280, dan 1440 piksel. Pencarian, tautan lewati konten, dan filter backhand diuji di browser.
+
+## Galeri gaya pukulan
+
+- `/strokes` menampilkan klip terbit dalam grid dengan filter Semua, Forehand, dan Backhand. Cuplikan MP4 berulang tanpa suara saat terlihat, dapat dijeda, dan mengikuti preferensi pengurangan gerakan. Pemutar klip penuh menampilkan kredit dan sumber.
+- `/admin/klip` menyimpan forehand dengan analisis pose dan backhand untuk ditonton di galeri. Migrasi menetapkan klip yang sudah ada sebagai forehand. Pilot analisis hanya mengambil referensi forehand.
+- Preview menggunakan cuplikan stok berlabel Demo ketika koleksi yang dipilih kosong. Data contoh tidak masuk ke analisis pose pemain. [Rekaman baseline](https://mixkit.co/free-stock-video/tennis-players-at-an-outdoor-court-869/) · [Rekaman samping](https://mixkit.co/free-stock-video/tennis-player-during-a-match-876/) · [Rekaman jarak dekat](https://mixkit.co/free-stock-video/man-playing-tennis-877/)
+- Build, typecheck, 15 tes unit, empat tes integrasi katalog, dan lima migrasi dari database kosong lulus. Migrasi galeri juga diterapkan ke database utama lokal setelah backup. Pengujian memverifikasi draft, publikasi, streaming, penarikan backhand, serta filter, autoplay, jeda, dan pemutar penuh di browser. Galeri tampil dengan empat kolom di desktop dan dua kolom pada lebar 390 piksel.
+
+Preview review pada port 8775 memakai hasil restore database lokal di luar iCloud (PostgreSQL port 55439) karena klaster di folder proyek mengalami timeout saat membaca berkas. Data sebelum migrasi sudah dicadangkan.
+
 ## Pilot analisis forehand
 
 - `/analysis/forehand` membaca video 2–12 detik dengan MediaPipe di perangkat pengguna. Sistem memeriksa kualitas pelacakan dan membandingkan pose serta waktu fase dengan klip terbit dari sudut dan tangan dominan serupa. Hasil dapat dilihat berdampingan per fase. UI menyampaikan alasan ketika rekaman belum terbaca, koleksi kosong, atau kemiripan terlalu lemah.

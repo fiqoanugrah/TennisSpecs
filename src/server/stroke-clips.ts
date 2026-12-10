@@ -5,7 +5,7 @@ import { mkdir, open, unlink } from "node:fs/promises";
 import { isAbsolute, join, resolve } from "node:path";
 import { z } from "zod";
 import { MIN_STROKE_QUALITY, strokeSignatureSchema, type StrokeHand } from "@/lib/strokes/matching";
-import type { Prisma } from "@/generated/prisma/client";
+import { Prisma, type StrokeKind } from "@/generated/prisma/client";
 import { hasAdminSession, requireAdmin } from "./admin-auth";
 import { getDb } from "./db";
 import { publicOrigin } from "./seo";
@@ -42,6 +42,7 @@ function httpsSource(value: string) {
 const clipMetadata = z.object({
   playerId: z.string().regex(/^[A-Za-z0-9_-]{1,128}$/, "Pilih pemain untuk klip referensi."),
   title: z.string().trim().min(1, "Isi judul klip.").max(120, "Judul maksimal 120 karakter."),
+  kind: z.enum(["FOREHAND", "BACKHAND"], { error: "Pilih jenis pukulan yang tersedia." }).default("FOREHAND"),
   angle: z.enum(["SIDE", "REAR"], { error: "Pilih sudut kamera yang tersedia." }),
   hand: z.enum(["RIGHT", "LEFT"], { error: "Pilih tangan pemukul." }),
   sourceUrl: z.string().trim().max(500, "Tautan sumber maksimal 500 karakter.")
@@ -55,7 +56,7 @@ type ClipUpload = z.input<typeof clipMetadata> & {
   observedAt?: string | Date | null;
   video: File;
   preview?: File | null;
-  signature: unknown;
+  signature?: unknown;
 };
 
 function observedDate(value: ClipUpload["observedAt"]) {
@@ -133,7 +134,7 @@ function parseSignature(value: unknown, hand: StrokeHand) {
 }
 
 const publicFields = {
-  id: true, title: true, angle: true, hand: true, observedAt: true, sourceUrl: true, credit: true,
+  id: true, title: true, kind: true, angle: true, hand: true, observedAt: true, sourceUrl: true, credit: true,
   videoKey: true, previewKey: true, signature: true,
   player: { select: { id: true, slug: true, name: true, isDemo: true, publishedAt: true } },
 } as const satisfies Prisma.StrokeClipSelect;
@@ -149,13 +150,14 @@ function publicClip(clip: Prisma.StrokeClipGetPayload<{ select: typeof publicFie
   return {
     id: clip.id,
     title: clip.title,
+    kind: clip.kind,
     angle: clip.angle,
     hand: clip.hand,
     observedAt: clip.observedAt,
     sourceUrl: clip.sourceUrl && httpsSource(clip.sourceUrl) ? clip.sourceUrl : null,
     credit: clip.credit,
     ...clipUrls(clip),
-    signature: parseSignature(clip.signature, clip.hand),
+    signature: clip.kind === "FOREHAND" ? parseSignature(clip.signature, clip.hand) : null,
     player: { slug: clip.player.slug, name: clip.player.name, isDemo: clip.player.isDemo },
   };
 }
@@ -167,10 +169,13 @@ function publicVisibility(now: Date): Prisma.StrokeClipWhereInput {
   };
 }
 
-export async function listPublicStrokeClips(playerSlug?: string) {
+export async function listPublicStrokeClips(playerSlug?: string, kind?: StrokeKind) {
   if (playerSlug !== undefined && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(playerSlug)) return [];
   const clips = await getDb().strokeClip.findMany({
-    where: { AND: [publicVisibility(new Date()), ...(playerSlug ? [{ player: { slug: playerSlug } }] : [])] },
+    where: {
+      AND: [publicVisibility(new Date()), ...(playerSlug ? [{ player: { slug: playerSlug } }] : [])],
+      ...(kind ? { kind } : {}),
+    },
     select: publicFields,
     orderBy: [{ publishedAt: "desc" }, { id: "desc" }],
     take: 60,
@@ -200,7 +205,9 @@ export async function createStrokeClip(input: ClipUpload) {
   const metadata = clipMetadata.safeParse({ ...input, sourceUrl });
   if (!metadata.success) throw new StrokeClipInputError(metadata.error.issues[0].message);
 
-  const signature = parseSignature(input.signature, metadata.data.hand);
+  const signature = metadata.data.kind === "FOREHAND"
+    ? parseSignature(input.signature, metadata.data.hand)
+    : Prisma.DbNull;
   if (!signature) throw new StrokeClipInputError("Analisis video perlu diulang dengan tangan pemukul yang sesuai dan gerakan yang terlihat jelas.");
   const observedAt = observedDate(input.observedAt);
 
@@ -258,11 +265,11 @@ export async function publishStrokeClip(id: string) {
   const db = getDb();
   const clip = await db.strokeClip.findUnique({
     where: { id },
-    select: { signature: true, hand: true, publishedAt: true },
+    select: { signature: true, kind: true, hand: true, publishedAt: true },
   });
   if (!clip) throw new StrokeClipInputError("Klip referensi tidak ditemukan.");
-  if (!parseSignature(clip.signature, clip.hand)) {
-    throw new StrokeClipInputError("Klip memerlukan hasil analisis yang valid sebelum diterbitkan.");
+  if (clip.kind === "FOREHAND" && !parseSignature(clip.signature, clip.hand)) {
+    throw new StrokeClipInputError("Klip forehand memerlukan hasil analisis yang valid sebelum diterbitkan.");
   }
   if (clip.publishedAt) return;
 

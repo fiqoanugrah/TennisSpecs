@@ -64,11 +64,17 @@ enum StrokeHand {
   LEFT
 }
 
+enum StrokeKind {
+  FOREHAND
+  BACKHAND
+}
+
 model StrokeClip {
   id          String      @id @default(cuid())
   playerId    String
   player      Player      @relation(fields: [playerId], references: [id], onDelete: Restrict)
   title       String
+  kind        StrokeKind  @default(FOREHAND)
   angle       StrokeAngle
   hand        StrokeHand
   sourceUrl   String?
@@ -77,7 +83,7 @@ model StrokeClip {
   observedAt  DateTime?
   videoKey    String      @unique
   previewKey  String?     @unique
-  signature   Json
+  signature   Json?
   publishedAt DateTime?
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt

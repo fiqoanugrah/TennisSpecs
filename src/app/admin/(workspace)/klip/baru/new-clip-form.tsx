@@ -20,11 +20,13 @@ import clipStyles from "../clip-admin.module.css";
 
 type PlayerOption = { id: string; name: string; isPublished: boolean; isDemo: boolean };
 type LocalVideo = { url: string; size: number };
+type StrokeKind = "FOREHAND" | "BACKHAND";
 
 const maxUploadBytes = 8 * 1024 * 1024;
 
 export function NewClipForm({ players }: { players: PlayerOption[] }) {
   const [state, save, pending] = useActionState(saveClipDraft, {});
+  const [kind, setKind] = useState<StrokeKind>("FOREHAND");
   const [hand, setHand] = useState<StrokeHand>("RIGHT");
   const [localVideo, setLocalVideo] = useState<LocalVideo | null>(null);
   const [previewBytes, setPreviewBytes] = useState(0);
@@ -35,6 +37,8 @@ export function NewClipForm({ players }: { players: PlayerOption[] }) {
   const analysis = useRef<AbortController | null>(null);
   const runVideo = useRef<HTMLVideoElement>(null);
   const tooLarge = (localVideo?.size ?? 0) + previewBytes > maxUploadBytes;
+  const needsAnalysis = kind === "FOREHAND";
+  const canSave = localVideo !== null && (!needsAnalysis || signature !== null) && !tooLarge && !pending;
 
   useEffect(() => () => {
     analysis.current?.abort();
@@ -57,7 +61,7 @@ export function NewClipForm({ players }: { players: PlayerOption[] }) {
   }
 
   async function runAnalysis() {
-    if (!runVideo.current || tooLarge) return;
+    if (!needsAnalysis || !runVideo.current || tooLarge) return;
     const video = runVideo.current;
     resetAnalysis();
     const job = new AbortController();
@@ -91,10 +95,10 @@ export function NewClipForm({ players }: { players: PlayerOption[] }) {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!signature || tooLarge || pending) return;
+    if (!canSave) return;
 
     const data = new FormData(event.currentTarget);
-    data.set("signature", JSON.stringify(signature));
+    if (needsAnalysis && signature) data.set("signature", JSON.stringify(signature));
     startTransition(() => save(data));
   }
 
@@ -116,6 +120,16 @@ export function NewClipForm({ players }: { players: PlayerOption[] }) {
             </select>
           </label>
           <label className={styles.field}>
+            Jenis pukulan
+            <select name="kind" value={kind} onChange={(event) => {
+              resetAnalysis();
+              setKind(event.currentTarget.value === "BACKHAND" ? "BACKHAND" : "FOREHAND");
+            }}>
+              <option value="FOREHAND">Forehand</option>
+              <option value="BACKHAND">Backhand</option>
+            </select>
+          </label>
+          <label className={`${styles.field} ${styles.full}`}>
             Judul klip
             <input name="title" required maxLength={120} />
           </label>
@@ -164,13 +178,13 @@ export function NewClipForm({ players }: { players: PlayerOption[] }) {
         <legend>Rekaman MP4</legend>
         <div className={styles.fields}>
           <label className={styles.field}>
-            Video forehand
+            Video utama
             <input
               name="video"
               type="file"
               accept="video/mp4,.mp4"
               required
-              aria-describedby="video-hint"
+              aria-describedby="video-hint upload-limit"
               onChange={(event) => setFullVideo(event.currentTarget.files?.[0])}
             />
           </label>
@@ -180,15 +194,18 @@ export function NewClipForm({ players }: { players: PlayerOption[] }) {
               name="preview"
               type="file"
               accept="video/mp4,.mp4"
-              aria-describedby="video-hint"
+              aria-describedby="preview-hint upload-limit"
               onChange={(event) => setPreviewBytes(event.currentTarget.files?.[0]?.size ?? 0)}
             />
           </label>
         </div>
         <p className={styles.hint} id="video-hint">
-          Video utama memakai MP4 (H.264) berdurasi {MIN_STROKE_DURATION}–{MAX_STROKE_DURATION} detik dengan seluruh tubuh terlihat saat satu ayunan forehand dari level lapangan.
-          Total ukuran kedua file maksimal 8 MB.
+          {needsAnalysis
+            ? `Video utama memakai MP4 (H.264) berdurasi ${MIN_STROKE_DURATION}–${MAX_STROKE_DURATION} detik dengan seluruh tubuh terlihat saat satu ayunan forehand dari level lapangan.`
+            : "Video utama memakai MP4 (H.264) yang menampilkan satu ayunan backhand dari level lapangan."}
         </p>
+        <p className={styles.hint} id="preview-hint">Jika tersedia, gunakan cuplikan MP4 2–4 detik untuk pratinjau di galeri.</p>
+        <p className={styles.hint} id="upload-limit">Total ukuran kedua file maksimal 8 MB.</p>
       </fieldset>
       {tooLarge ? <p className={styles.error} role="alert">Total ukuran video dan cuplikan melebihi 8 MB.</p> : null}
       {localVideo ? (
@@ -201,16 +218,16 @@ export function NewClipForm({ players }: { players: PlayerOption[] }) {
             controls
             playsInline
             preload="metadata"
-            aria-label="Pratinjau video forehand"
+            aria-label="Pratinjau video utama"
           />
-          <button
+          {needsAnalysis ? <button
             className={`${styles.button} ${styles.secondary}`}
             type="button"
             onClick={() => void runAnalysis()}
             disabled={pending || progress !== null || tooLarge}
           >
             {signature ? "Analisis ulang" : "Analisis gerakan"}
-          </button>
+          </button> : null}
           {progress !== null ? (
             <>
               <progress value={progress} max={1} aria-label="Progres analisis gerakan" />
@@ -224,7 +241,7 @@ export function NewClipForm({ players }: { players: PlayerOption[] }) {
         </div>
       ) : null}
       <div className={styles.actions}>
-        <button className={`${styles.button} ${styles.primary}`} disabled={!signature || tooLarge || pending}>
+        <button className={`${styles.button} ${styles.primary}`} disabled={!canSave}>
           {pending ? "Menyimpan…" : "Simpan draft"}
         </button>
       </div>

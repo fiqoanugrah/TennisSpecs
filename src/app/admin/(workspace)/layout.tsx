@@ -19,7 +19,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
         <nav className={styles.nav} aria-label="Navigasi admin">
           <Link href="/admin/beranda">Beranda</Link>
           <Link href="/admin/pemain">Pemain</Link>
-          <Link href="/admin/klip">Klip forehand</Link>
+          <Link href="/admin/klip">Klip pukulan</Link>
           <Link href="/admin/raket">Raket</Link>
           <Link href="/admin/perlengkapan">Perlengkapan</Link>
           <Link href="/admin/merek">Merek</Link>

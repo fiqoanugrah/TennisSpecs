@@ -4,13 +4,13 @@ import styles from "../../admin.module.css";
 import { changeClipStatus } from "./actions";
 import clipStyles from "./clip-admin.module.css";
 
-export const metadata = { title: "Kelola klip forehand" };
+export const metadata = { title: "Kelola klip pukulan" };
 
 const messages = {
   draft: "Draft tersimpan. Putar rekamannya sebelum menerbitkan.",
   published: "Klip diterbitkan.",
   withdrawn: "Klip dikembalikan ke draft.",
-  error: "Status klip belum berubah. Periksa status pemain dan analisis klip, lalu coba lagi.",
+  error: "Status klip belum berubah. Periksa status pemain dan detail klip, lalu coba lagi.",
 } as const;
 
 const dateFormat = new Intl.DateTimeFormat("id-ID", {
@@ -19,19 +19,24 @@ const dateFormat = new Intl.DateTimeFormat("id-ID", {
 });
 const angleLabels = { SIDE: "Tampak samping", REAR: "Dari belakang" };
 const handLabels = { RIGHT: "Kanan", LEFT: "Kiri" };
+const kindLabels = { FOREHAND: "Forehand", BACKHAND: "Backhand" };
 
 type Clip = Awaited<ReturnType<typeof listStudioStrokeClips>>[number];
 
 function ClipCard({ clip, now }: { clip: Clip; now: Date }) {
   const isPublished = clip.publishedAt !== null && clip.publishedAt <= now;
   const playerPublished = clip.player.publishedAt !== null && clip.player.publishedAt <= now;
-  const canPublish = playerPublished && clip.signature !== null;
+  const needsAnalysis = clip.kind === "FOREHAND";
+  const canPublish = playerPublished && (!needsAnalysis || clip.signature !== null);
   const publicPlayer = `/players/${clip.player.slug}`;
 
   return (
     <article id={`klip-${clip.id}`} className={`${styles.panel} ${clipStyles.clip}`}>
       <header className={clipStyles.clipHeader}>
-        <strong>{isPublished ? "Terbit" : "Draft"}</strong>
+        <div className={clipStyles.clipLabels}>
+          <span className={clipStyles.kind}>{kindLabels[clip.kind]}</span>
+          <strong>{isPublished ? "Terbit" : "Draft"}</strong>
+        </div>
         <h2>{clip.title}</h2>
         <p>
           {playerPublished ? <Link href={publicPlayer}>{clip.player.name}</Link> : clip.player.name}
@@ -65,10 +70,10 @@ function ClipCard({ clip, now }: { clip: Clip; now: Date }) {
           <dt>Catatan izin (internal)</dt>
           <dd>{clip.rightsNote}</dd>
         </div>
-        <div>
+        {needsAnalysis ? <div>
           <dt>Analisis gerakan</dt>
           <dd>{clip.signature ? `Kualitas pelacakan pose ${Math.round(clip.signature.quality * 100)}%` : "Belum tersedia"}</dd>
-        </div>
+        </div> : null}
       </dl>
       <form action={changeClipStatus} className={styles.publishForm}>
         <input type="hidden" name="id" value={clip.id} />
@@ -80,7 +85,7 @@ function ClipCard({ clip, now }: { clip: Clip; now: Date }) {
           {isPublished ? "Tarik dari publikasi" : "Terbitkan klip"}
         </button>
         {!isPublished && !playerPublished ? <p className={styles.hint}>Terbitkan profil pemain sebelum menerbitkan klip ini.</p> : null}
-        {!isPublished && !clip.signature ? <p className={styles.hint}>Klip perlu memiliki hasil analisis gerakan.</p> : null}
+        {!isPublished && needsAnalysis && !clip.signature ? <p className={styles.hint}>Klip forehand perlu memiliki hasil analisis gerakan.</p> : null}
       </form>
     </article>
   );
@@ -98,8 +103,8 @@ export default async function ClipStudioPage({ searchParams }: { searchParams: P
       <header className={styles.head}>
         <div className={styles.intro}>
           <p className={styles.kicker}>Editor TennisSpecs</p>
-          <h1>Klip forehand</h1>
-          <p>Kelola rekaman pemain dari level lapangan dan tinjau klip sebelum menerbitkannya ke profil pemain.</p>
+          <h1>Klip pukulan</h1>
+          <p>Kelola rekaman forehand dan backhand dari level lapangan. Tinjau klip sebelum menerbitkannya ke galeri profil pemain.</p>
         </div>
         <Link className={`${styles.button} ${styles.primary}`} href="/admin/klip/baru">Tambah klip</Link>
       </header>

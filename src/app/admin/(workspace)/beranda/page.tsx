@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import MediaPicker from "@/components/admin-media-picker";
+import { homepageHeading, homepageHeroPath } from "@/data/homepage";
 import { requireAdmin } from "@/server/admin-auth";
 import { listMediaAssets } from "@/server/admin-media";
 import styles from "../../admin.module.css";
@@ -25,6 +26,7 @@ export default async function HomeEditor({ searchParams }: { searchParams: Promi
     loadHomeEditor(), listMediaAssets(), searchParams,
   ]);
   const revision = draft ?? published;
+  const heroHeading = revision && homepageHeading(revision);
   const notice = query.status && Object.hasOwn(notices, query.status) ? notices[query.status as keyof typeof notices] : null;
   const mediaDetail = query.status === "media" && typeof query.detail === "string" ? query.detail.slice(0, 160) : null;
   const firstPlayer = revision?.featuredPlayers[0];
@@ -67,7 +69,8 @@ export default async function HomeEditor({ searchParams }: { searchParams: Promi
             </div>
           </fieldset>
 
-          <MediaPicker assets={media} selectedId={revision?.heroId ?? ""} legend="Foto hero" />
+          <MediaPicker assets={media.map((asset) => ({ ...asset, path: homepageHeroPath(asset) }))}
+            selectedId={revision?.heroId ?? ""} legend="Foto hero" />
 
           <fieldset className={styles.fieldset}>
             <legend>Fokus foto hero</legend>
@@ -116,16 +119,16 @@ export default async function HomeEditor({ searchParams }: { searchParams: Promi
             <>
               <div className={styles.previewHero}>
                 {/* Direct request keeps the admin session available for private media. */}
-                <img src={revision.hero.path} alt="" className={styles.previewPhoto} style={{objectPosition: `${revision.heroDesktopX}% ${revision.heroDesktopY}%`}} />
+                <img src={homepageHeroPath(revision.hero)} alt="" className={styles.previewPhoto} style={{objectPosition: `${revision.heroDesktopX}% ${revision.heroDesktopY}%`}} />
                 <div className={styles.previewCopy}>
                   <p className={styles.previewKicker}>{revision.eyebrow}</p>
-                  <p className={styles.previewHeadline}>{revision.headlinePrimary}<br /><span>{revision.headlineSecondary}</span></p>
+                  <p className={styles.previewHeadline}>{heroHeading?.primary}<br /><span>{heroHeading?.secondary}</span></p>
                   <p>{revision.description}</p>
                 </div>
               </div>
               <figure className={styles.cropPreview}>
                 <figcaption>Potongan foto ponsel</figcaption>
-                <img src={revision.hero.path} alt={revision.hero.alt} style={{objectPosition: `${revision.heroMobileX}% ${revision.heroMobileY}%`}} />
+                <img src={homepageHeroPath(revision.hero)} alt={revision.hero.alt} style={{objectPosition: `${revision.heroMobileX}% ${revision.heroMobileY}%`}} />
               </figure>
               <dl className={styles.previewDetails}>
                 <div><dt>Pemain utama</dt><dd>{firstPlayer?.player.name ?? "Belum dipilih"}</dd></div>

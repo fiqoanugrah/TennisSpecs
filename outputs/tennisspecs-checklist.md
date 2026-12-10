@@ -13,6 +13,7 @@ Centang berarti tersedia di preview lokal. Konten contoh berlabel simulasi. [Buk
 - [x] `/compare` — pilih dua atau tiga raket, bagikan URL, dan lihat spesifikasi retail dalam satuan yang konsisten. Nilai yang belum tersedia ditampilkan sebagai —.
 - [x] `/articles` dan `/articles/[slug]` — daftar panduan, isi artikel, dan tautan ke pemain atau perlengkapan terkait.
 - [x] `/methodology` — cara membaca status verifikasi dan sumber.
+- [x] `/strokes` — galeri berfilter forehand dan backhand, cuplikan berulang, pemutar klip penuh, dan tautan profil.
 - [x] `/analysis/forehand` — pilot analisis pose di browser, pencocokan dengan klip terbit yang sebanding, dan pemutaran berdampingan per fase.
 - [x] Halaman 404, tampilan saat data gagal dimuat, dan `/api/health` untuk mengecek koneksi database.
 
@@ -26,7 +27,7 @@ Centang berarti tersedia di preview lokal. Konten contoh berlabel simulasi. [Buk
 - [x] `/admin/artikel` — tulis artikel, pilih cover, hubungkan ke katalog, dan terbitkan.
 - [x] `/admin/media` — unggah dan pakai ulang JPEG, PNG, atau WebP hingga 8 MB. Catat deskripsi dan kredit foto.
 - [x] `/admin/aktivitas` — lihat jejak aksi editor.
-- [x] `/admin/klip` — siapkan draft MP4 forehand, catat izin, terbitkan ke profil pemain, dan tarik akses publik.
+- [x] `/admin/klip` — siapkan draft MP4 forehand atau backhand, catat izin, terbitkan ke galeri dan profil pemain, dan tarik akses publik.
 
 ## Alur dan verifikasi
 
@@ -40,7 +41,7 @@ Centang berarti tersedia di preview lokal. Konten contoh berlabel simulasi. [Buk
 ## Tersisa sebelum peluncuran
 
 - [ ] Isi katalog dengan data pro yang terverifikasi dan foto dengan izin penggunaan.
-- [ ] Tambah klip forehand pro berizin dan uji kemiripan bersama pelatih. Backhand dan serve termasuk tahap lanjutan.
+- [ ] Tambah klip forehand dan backhand pro berizin. Uji kemiripan forehand bersama pelatih. Analisis backhand dan koleksi serve termasuk tahap lanjutan.
 - [ ] Autentikasi produksi dan pengelolaan beberapa editor beserta perannya.
 - [ ] Batasi hak akses akun database aplikasi, siapkan akun migrasi terpisah, dan terapkan pembaruan keamanan database serta dependensi.
 - [ ] Galeri halaman detail, crop per penempatan kartu atau galeri, dan foto khusus tiap kartu.

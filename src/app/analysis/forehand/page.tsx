@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ForehandAnalysisPage() {
-  const clips = await listPublicStrokeClips();
+  const clips = await listPublicStrokeClips(undefined, "FOREHAND");
   const references = clips.flatMap((clip): ForehandReference[] => {
     if (clip.player.isDemo || !clip.signature) return [];
     const { id, title, hand, angle, signature, videoUrl, credit, player } = clip;
@@ -31,7 +31,7 @@ export default async function ForehandAnalysisPage() {
       <div className={`container ${styles.labBody}`}>
         <p className={styles.privacy}>Video kamu diproses di browser ini dan tidak dikirim ke server.</p>
         <StrokeLab references={references} />
-        <Link href="/players" className={styles.returnLink}>Jelajahi profil pemain</Link>
+        <Link href="/strokes?shot=forehand" className={styles.returnLink}>Lihat galeri forehand</Link>
       </div>
     </article>
   );

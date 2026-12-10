@@ -25,6 +25,21 @@
   color: var(--muted);
 }
 
+.clipLabels {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.kind {
+  padding: .18rem .5rem;
+  border-radius: 999px;
+  background: var(--sky);
+  color: var(--navy);
+  font-weight: 650;
+}
+
 .detail dt {
   font-size: .83rem;
 }
